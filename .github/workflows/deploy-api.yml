@@ -30,12 +30,11 @@ jobs:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_KEY }}
-          script_stop: true
           script: |
             set -e
             cd /var/www/coddle-learn
-            git fetch origin main
-            git reset --hard origin/main
+            git -c safe.directory=/var/www/coddle-learn fetch origin main
+            git -c safe.directory=/var/www/coddle-learn reset --hard origin/main
             # Same pattern as Coddle backend: down → build → up.
             # Legacy docker-compose 1.29 + Docker 29 breaks on "recreate";
             # `down` (without -v) clears containers/networks but keeps DB volume.
