@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+
+const MotionLink = motion.create(Link);
 
 const modules = [
   {
@@ -31,7 +34,7 @@ const modules = [
     id: "resources",
     tag: "OPEN WEB",
     title: "Resources",
-    body: "Verified links to docs, MDN, GitHub, YouTube, and blogs. We connect the internet.",
+    body: "Find documentation, tutorials, and videos organized by skill and difficulty.",
     accent: "from-brand to-brand-light",
     span: "",
     large: false,
@@ -49,7 +52,7 @@ const modules = [
     id: "credentials",
     tag: "PROOF",
     title: "Credentials",
-    body: "Free, verifiable certificates tied to real achievements, not watched-video certificates.",
+    body: "Earn free, verifiable credentials by meeting the requirements for each skill or course.",
     accent: "from-brand to-brand-deep",
     span: "",
     large: false,
@@ -121,14 +124,13 @@ export function PlatformBoard() {
           className="mt-12 grid auto-rows-[minmax(160px,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4"
           style={{ perspective: 1200 }}
         >
-          {modules.map((mod, index) => {
+          {modules.map((mod) => {
             const isActive = active === mod.id;
             return (
-              <motion.button
+              <MotionLink
                 key={mod.id}
-                type="button"
+                href={`/${mod.id}`}
                 variants={reduceMotion ? undefined : card}
-                onClick={() => setActive(mod.id)}
                 onMouseEnter={() => setActive(mod.id)}
                 onFocus={() => setActive(mod.id)}
                 whileHover={reduceMotion ? undefined : { y: -6, scale: 1.015 }}
@@ -151,7 +153,7 @@ export function PlatformBoard() {
                         ? { scale: [1, 1.2, 1], x: [0, 8, 0] }
                         : { scale: 1 }
                   }
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{ duration: 4, repeat: 1, ease: "easeInOut" }}
                 />
 
                 <div className="relative flex h-full flex-col">
@@ -162,13 +164,6 @@ export function PlatformBoard() {
                       }`}
                     >
                       {mod.tag}
-                    </span>
-                    <span
-                      className={`font-mono text-[10px] ${
-                        isActive ? "text-white/50" : "text-ink-muted"
-                      }`}
-                    >
-                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
@@ -221,12 +216,12 @@ export function PlatformBoard() {
                           ? { x: [0, 4, 0] }
                           : { x: 0 }
                     }
-                    transition={{ duration: 1.4, repeat: isActive ? Infinity : 0 }}
+                    transition={{ duration: 1.4, repeat: isActive ? 1 : 0 }}
                   >
-                    Explore →
+                    Explore {mod.title.toLowerCase()} <span aria-hidden>→</span>
                   </motion.span>
                 </div>
-              </motion.button>
+              </MotionLink>
             );
           })}
         </motion.div>

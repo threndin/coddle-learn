@@ -9,6 +9,7 @@ const columns = [
       { href: "#loop", label: "How it works" },
       { href: "#platform", label: "Platform" },
       { href: "#paths", label: "Paths" },
+      { href: "#faq", label: "Common questions" },
       { href: "#opensource", label: "Open source" },
     ],
   },
@@ -17,7 +18,7 @@ const columns = [
     links: [
       { href: "#paths", label: "Roadmaps" },
       { href: "#platform", label: "Courses" },
-      { href: "#platform", label: "Projects" },
+      { href: "#projects", label: "Projects" },
       { href: "#platform", label: "Credentials" },
     ],
   },
@@ -25,7 +26,8 @@ const columns = [
     title: "Community",
     links: [
       { href: "#opensource", label: "Contribute" },
-      { href: "#opensource", label: "Mentors" },
+      { href: "#community", label: "Community" },
+      { href: "/mentors", label: "Mentors" },
       ...(GITHUB_URL ? [{ href: GITHUB_URL, label: "GitHub" }] : []),
     ],
   },
