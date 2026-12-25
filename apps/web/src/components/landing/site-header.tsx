@@ -4,8 +4,8 @@ import { HeaderAuth } from "@/components/landing/header-auth";
 
 const nav = [
   { href: "#loop", label: "How it works" },
-  { href: "#platform", label: "Platform" },
-  { href: "#paths", label: "Paths" },
+  { href: "#paths", label: "Roadmaps" },
+  { href: "#projects", label: "Projects" },
   { href: "#opensource", label: "Open source" },
 ];
 
@@ -24,12 +24,12 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-white/60 transition-colors hover:text-white"
+              className="text-sm font-medium text-white/85 transition-colors hover:text-white"
             >
               {item.label}
             </Link>

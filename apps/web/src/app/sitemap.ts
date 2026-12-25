@@ -25,7 +25,10 @@ interface SitemapApiResponse {
 }
 
 async function fetchDynamicData(): Promise<SitemapApiResponse["data"] | null> {
-  const apiUrl = (process.env.API_URL ?? "http://localhost:4000").replace(/\/$/, "");
+  const apiUrl = (process.env.API_URL ?? "http://localhost:4000").replace(
+    /\/$/,
+    "",
+  );
   try {
     const res = await fetch(`${apiUrl}/sitemap`, {
       cache: "no-store",
@@ -42,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (
     process.env.NEXT_PUBLIC_APP_URL ||
     process.env.APP_URL ||
-    "https://learn.usecoddle.com"
+    "https://learn.coddle.dev"
   ).replace(/\/$/, "");
 
   const now = new Date();
@@ -157,26 +160,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-    const roadmaps: MetadataRoute.Sitemap = dynamicData.roadmaps.map((item) => ({
-      url: `${baseUrl}/roadmaps/${item.slug}`,
-      lastModified: new Date(item.updatedAt),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    }));
+    const roadmaps: MetadataRoute.Sitemap = dynamicData.roadmaps.map(
+      (item) => ({
+        url: `${baseUrl}/roadmaps/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+        changeFrequency: "weekly",
+        priority: 0.8,
+      }),
+    );
 
-    const projects: MetadataRoute.Sitemap = dynamicData.projects.map((item) => ({
-      url: `${baseUrl}/projects/${item.slug}`,
-      lastModified: new Date(item.updatedAt),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    }));
+    const projects: MetadataRoute.Sitemap = dynamicData.projects.map(
+      (item) => ({
+        url: `${baseUrl}/projects/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+        changeFrequency: "weekly",
+        priority: 0.8,
+      }),
+    );
 
-    const challenges: MetadataRoute.Sitemap = dynamicData.challenges.map((item) => ({
-      url: `${baseUrl}/challenges/${item.slug}`,
-      lastModified: new Date(item.updatedAt),
-      changeFrequency: "weekly",
-      priority: 0.7,
-    }));
+    const challenges: MetadataRoute.Sitemap = dynamicData.challenges.map(
+      (item) => ({
+        url: `${baseUrl}/challenges/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+        changeFrequency: "weekly",
+        priority: 0.7,
+      }),
+    );
 
     const tools: MetadataRoute.Sitemap = dynamicData.tools.map((item) => ({
       url: `${baseUrl}/tools/${item.slug}`,
@@ -185,19 +194,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-    const achievements: MetadataRoute.Sitemap = dynamicData.achievements.map((item) => ({
-      url: `${baseUrl}/achievements/${item.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    }));
+    const achievements: MetadataRoute.Sitemap = dynamicData.achievements.map(
+      (item) => ({
+        url: `${baseUrl}/achievements/${item.slug}`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      }),
+    );
 
-    const community: MetadataRoute.Sitemap = dynamicData.community.map((item) => ({
-      url: `${baseUrl}/community/${item.slug}`,
-      lastModified: new Date(item.updatedAt),
-      changeFrequency: "daily",
-      priority: 0.6,
-    }));
+    const community: MetadataRoute.Sitemap = dynamicData.community.map(
+      (item) => ({
+        url: `${baseUrl}/community/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+        changeFrequency: "daily",
+        priority: 0.6,
+      }),
+    );
 
     const users: MetadataRoute.Sitemap = dynamicData.users.map((item) => ({
       url: `${baseUrl}/u/${item.username}`,
@@ -213,12 +226,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }));
 
-    const credentials: MetadataRoute.Sitemap = dynamicData.credentials.map((item) => ({
-      url: `${baseUrl}/verify/${item.code}`,
-      lastModified: new Date(item.issuedAt),
-      changeFrequency: "monthly",
-      priority: 0.4,
-    }));
+    const credentials: MetadataRoute.Sitemap = dynamicData.credentials.map(
+      (item) => ({
+        url: `${baseUrl}/verify/${item.code}`,
+        lastModified: new Date(item.issuedAt),
+        changeFrequency: "monthly",
+        priority: 0.4,
+      }),
+    );
 
     return [
       ...staticRoutes,
@@ -236,26 +251,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Fallback if API is offline or during offline build
-  const fallbackCourses: MetadataRoute.Sitemap = STARTER_COURSES.map((item) => ({
-    url: `${baseUrl}/courses/${item.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  const fallbackCourses: MetadataRoute.Sitemap = STARTER_COURSES.map(
+    (item) => ({
+      url: `${baseUrl}/courses/${item.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }),
+  );
 
-  const fallbackRoadmaps: MetadataRoute.Sitemap = STARTER_ROADMAPS.map((item) => ({
-    url: `${baseUrl}/roadmaps/${item.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  const fallbackRoadmaps: MetadataRoute.Sitemap = STARTER_ROADMAPS.map(
+    (item) => ({
+      url: `${baseUrl}/roadmaps/${item.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }),
+  );
 
-  const fallbackProjects: MetadataRoute.Sitemap = STARTER_PROJECTS.map((item) => ({
-    url: `${baseUrl}/projects/${item.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  const fallbackProjects: MetadataRoute.Sitemap = STARTER_PROJECTS.map(
+    (item) => ({
+      url: `${baseUrl}/projects/${item.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }),
+  );
 
   const fallbackTools: MetadataRoute.Sitemap = STARTER_TOOLS.map((item) => ({
     url: `${baseUrl}/tools/${item.slug}`,
@@ -264,12 +285,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const fallbackAchievements: MetadataRoute.Sitemap = ACHIEVEMENT_DEFINITIONS.map((item) => ({
-    url: `${baseUrl}/achievements/${item.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  const fallbackAchievements: MetadataRoute.Sitemap =
+    ACHIEVEMENT_DEFINITIONS.map((item) => ({
+      url: `${baseUrl}/achievements/${item.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
 
   return [
     ...staticRoutes,
@@ -280,4 +302,3 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...fallbackAchievements,
   ];
 }
-

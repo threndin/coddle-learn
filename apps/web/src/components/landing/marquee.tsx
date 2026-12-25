@@ -23,6 +23,7 @@ export function Marquee() {
         {row.map((item, index) => (
           <span
             key={`${item}-${index}`}
+            aria-hidden={index >= items.length ? true : undefined}
             className="mx-6 flex items-center gap-6 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink-muted sm:mx-8"
           >
             {item}

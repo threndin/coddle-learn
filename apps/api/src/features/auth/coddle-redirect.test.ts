@@ -8,13 +8,16 @@ test("sign-in goes directly to central Auth and preserves state and Learn callba
     buildLearnSignInUrl(
       "https://auth.usecoddle.com/",
       "state+with/special=characters",
-      "https://learn.usecoddle.com/api/auth/coddle/finish",
+      "https://learn.coddle.dev/api/auth/coddle/finish",
     ),
   );
   assert.equal(url.origin, "https://auth.usecoddle.com");
   assert.equal(url.pathname, "/sso/learn");
   assert.equal(url.searchParams.get("state"), "state+with/special=characters");
-  assert.equal(url.searchParams.get("return"), "https://learn.usecoddle.com/api/auth/coddle/finish");
+  assert.equal(
+    url.searchParams.get("return"),
+    "https://learn.coddle.dev/api/auth/coddle/finish",
+  );
   assert.equal(url.searchParams.has("redirect"), false);
 });
 
@@ -29,7 +32,10 @@ test("signup keeps the same return flow and supports the local auth server", () 
   );
   assert.equal(url.origin, "http://localhost:3004");
   assert.equal(url.searchParams.get("screen"), "signup");
-  assert.equal(url.searchParams.get("return"), "http://localhost:3002/api/auth/coddle/finish");
+  assert.equal(
+    url.searchParams.get("return"),
+    "http://localhost:3002/api/auth/coddle/finish",
+  );
 });
 
 test("extractSsoParams handles GET query parameters from 302 redirect", () => {
