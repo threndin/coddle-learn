@@ -6,12 +6,12 @@
 
 An open-source interactive developer learning platform in the Coddle product family.
 
-| | |
-|---|---|
-| **Status** | In development (auth + DB foundation) |
-| **Type** | Open-source interactive developer learning platform |
-| **Repository** | `coddle-learn` |
-| **Audience** | Developers, aspiring developers, educators, mentors, and professional contributors |
+|                |                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------- |
+| **Status**     | In development (auth + DB foundation)                                              |
+| **Type**       | Open-source interactive developer learning platform                                |
+| **Repository** | `coddle-learn`                                                                     |
+| **Audience**   | Developers, aspiring developers, educators, mentors, and professional contributors |
 
 ---
 
@@ -74,31 +74,19 @@ Build open-source learning infrastructure where anyone can learn technology, bui
 - Build a public developer learning profile
 - Eventually connect learning achievements with career opportunities
 
-### Non-Goals (initial)
-
-Coddle Learn should **not** initially become:
-
-- A general university replacement
-- A generic social network
-- A job marketplace
-- A Udemy clone
-- A video hosting platform
-- A cryptocurrency/certificate marketplace
-- A platform that hosts every piece of educational content itself
-
 External resources remain an important part of the platform.
 
 ---
 
 ## Target Users
 
-| Persona | Needs |
-|---|---|
-| **Beginners** | Where to start, what order, where to learn, what to build, how to know you're ready |
-| **Intermediate** | Level up (e.g. React → Next.js, frontend → backend, Node → Go, system design, cloud) |
-| **Senior** | Advanced roadmaps, architecture, system design, leadership, code review, specialized paths |
-| **Contributors** | Create courses/roadmaps/resources/challenges/tutorials; review content; contribute code |
-| **Mentors** | Mentor learners, host sessions, review projects, answer questions, create content |
+| Persona          | Needs                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| **Beginners**    | Where to start, what order, where to learn, what to build, how to know you're ready        |
+| **Intermediate** | Level up (e.g. React → Next.js, frontend → backend, Node → Go, system design, cloud)       |
+| **Senior**       | Advanced roadmaps, architecture, system design, leadership, code review, specialized paths |
+| **Contributors** | Create courses/roadmaps/resources/challenges/tutorials; review content; contribute code    |
+| **Mentors**      | Mentor learners, host sessions, review projects, answer questions, create content          |
 
 ---
 
@@ -130,16 +118,16 @@ Continue Learning
 
 ## Suggested Technology Stack
 
-| Layer | Choice |
-|---|---|
-| **Frontend** | Next.js + TypeScript + Tailwind CSS |
-| **Backend** | Node.js + Express + TypeScript |
-| **Database** | PostgreSQL (highly relational model) |
-| **Cache** | Redis (where necessary) |
-| **Storage** | S3-compatible object storage |
-| **Search** | PostgreSQL first; Elasticsearch/OpenSearch later if needed |
-| **Infrastructure** | Docker + GitHub Actions |
-| **Monorepo** | pnpm workspaces + Turborepo |
+| Layer              | Choice                                                     |
+| ------------------ | ---------------------------------------------------------- |
+| **Frontend**       | Next.js + TypeScript + Tailwind CSS                        |
+| **Backend**        | Node.js + Express + TypeScript                             |
+| **Database**       | PostgreSQL (highly relational model)                       |
+| **Cache**          | Redis (where necessary)                                    |
+| **Storage**        | S3-compatible object storage                               |
+| **Search**         | PostgreSQL first; Elasticsearch/OpenSearch later if needed |
+| **Infrastructure** | Docker + GitHub Actions                                    |
+| **Monorepo**       | pnpm workspaces + Turborepo                                |
 
 ### Why PostgreSQL
 
@@ -323,38 +311,38 @@ Validate the core learning loop first.
 
 ## 30-Day Build Timeline
 
-| Day | Focus |
-|---|---|
-| 1 | Foundation: monorepo, Next.js, Express/TS API, PostgreSQL, Docker, env config + landing page |
-| 2 | Architecture: API structure, Prisma/DB, frontend structure, conventions, errors |
-| 3 | Auth: Coddle account SSO + auth sync, Learn session, login/dashboard |
-| 4 | Profiles: Learn profile extensions on top of synced Coddle identity |
-| 5 | Core models: users, skills, courses, roadmaps, resources, lessons, projects |
-| 6 | Admin foundation: admin auth, dashboard, user management |
-| 7 | Course creation: courses, modules, lessons |
-| 8 | Course experience: course/lesson pages, progress, completion |
-| 9 | Resources: external resources, categories, links, difficulty, technologies |
-| 10 | Resource discovery: listing, search, filters, bookmarking |
-| 11 | Roadmap engine: creation, nodes, relationships, visualization |
-| 12 | Interactive roadmaps: start, complete nodes, progress %, continue learning |
-| 13 | Roadmap content: connect nodes to courses, lessons, resources, projects |
-| 14 | Learning dashboard: current courses, roadmap progress, continue learning, activity |
-| 15 | Quiz engine: questions, MCQ, submission, scoring |
-| 16 | Assessments: course assessments, passing requirements, history |
-| 17 | Projects: catalog, details, requirements, submission |
-| 18 | Project showcase: publish, GitHub/live URLs, screenshots, technologies |
-| 19 | Credentials: generation, IDs, public verification page |
-| 20 | Achievements: definitions, award engine, backfill job, `/achievements` |
-| 21 | Community: posts, comments, questions, answers |
-| 22 | Community profiles: follow, activity, contributions, projects, progress |
-| 23 | Contributors: profiles, submissions, status, review workflow |
-| 24 | Moderation: pending → review → approved → published + reporting |
-| 25 | Notifications: community, course updates, achievements, contributors |
-| 26 | Global search: courses, roadmaps, resources, projects, users |
-| 27 | Open-source infra: CONTRIBUTING, CoC, SECURITY, issue/PR templates, docs |
-| 28 | Testing & quality: unit, API, integration, frontend, validation, security |
-| 29 | Deployment: web, API, DB, storage, CI/CD, monitoring, error tracking |
-| 30 | Public launch: repo, docs, site, contribution guide, initial content, announce |
+| Day | Focus                                                                                        |
+| --- | -------------------------------------------------------------------------------------------- |
+| 1   | Foundation: monorepo, Next.js, Express/TS API, PostgreSQL, Docker, env config + landing page |
+| 2   | Architecture: API structure, Prisma/DB, frontend structure, conventions, errors              |
+| 3   | Auth: Coddle account SSO + auth sync, Learn session, login/dashboard                         |
+| 4   | Profiles: Learn profile extensions on top of synced Coddle identity                          |
+| 5   | Core models: users, skills, courses, roadmaps, resources, lessons, projects                  |
+| 6   | Admin foundation: admin auth, dashboard, user management                                     |
+| 7   | Course creation: courses, modules, lessons                                                   |
+| 8   | Course experience: course/lesson pages, progress, completion                                 |
+| 9   | Resources: external resources, categories, links, difficulty, technologies                   |
+| 10  | Resource discovery: listing, search, filters, bookmarking                                    |
+| 11  | Roadmap engine: creation, nodes, relationships, visualization                                |
+| 12  | Interactive roadmaps: start, complete nodes, progress %, continue learning                   |
+| 13  | Roadmap content: connect nodes to courses, lessons, resources, projects                      |
+| 14  | Learning dashboard: current courses, roadmap progress, continue learning, activity           |
+| 15  | Quiz engine: questions, MCQ, submission, scoring                                             |
+| 16  | Assessments: course assessments, passing requirements, history                               |
+| 17  | Projects: catalog, details, requirements, submission                                         |
+| 18  | Project showcase: publish, GitHub/live URLs, screenshots, technologies                       |
+| 19  | Credentials: generation, IDs, public verification page                                       |
+| 20  | Achievements: definitions, award engine, backfill job, `/achievements`                       |
+| 21  | Community: posts, comments, questions, answers                                               |
+| 22  | Community profiles: follow, activity, contributions, projects, progress                      |
+| 23  | Contributors: profiles, submissions, status, review workflow                                 |
+| 24  | Moderation: pending → review → approved → published + reporting                              |
+| 25  | Notifications: community, course updates, achievements, contributors                         |
+| 26  | Global search: courses, roadmaps, resources, projects, users                                 |
+| 27  | Open-source infra: CONTRIBUTING, CoC, SECURITY, issue/PR templates, docs                     |
+| 28  | Testing & quality: unit, API, integration, frontend, validation, security                    |
+| 29  | Deployment: web, API, DB, storage, CI/CD, monitoring, error tracking                         |
+| 30  | Public launch: repo, docs, site, contribution guide, initial content, announce               |
 
 ---
 
@@ -362,13 +350,13 @@ Validate the core learning loop first.
 
 Don't measure only registered users.
 
-| Area | Examples |
-|---|---|
-| **Learning** | Courses/roadmaps started & completed, lessons completed, assessments passed |
-| **Building** | Projects created, submitted, completed |
-| **Community** | Questions asked/answered, contributions, PRs, reviews, mentorship sessions |
-| **Open source** | Contributors, PRs, issues resolved, forks, stars, external integrations |
-| **Impact** | How many people actually progressed because of Coddle Learn? |
+| Area            | Examples                                                                    |
+| --------------- | --------------------------------------------------------------------------- |
+| **Learning**    | Courses/roadmaps started & completed, lessons completed, assessments passed |
+| **Building**    | Projects created, submitted, completed                                      |
+| **Community**   | Questions asked/answered, contributions, PRs, reviews, mentorship sessions  |
+| **Open source** | Contributors, PRs, issues resolved, forks, stars, external integrations     |
+| **Impact**      | How many people actually progressed because of Coddle Learn?                |
 
 ---
 
@@ -408,7 +396,7 @@ A code of conduct, security policy, and issue/PR templates are still planned.
 
 ---
 
-**Coddle Learn** — *Learn, Build, Share, Grow.*
+**Coddle Learn** — _Learn, Build, Share, Grow._
 )
 
 <!-- BEGIN:turborepo-agent-rules -->
@@ -420,4 +408,5 @@ Turborepo configuration, task behavior, and CLI commands can vary between instal
 Read `docs/README.md` inside that installed package first, then read the relevant pages from its `docs/` directory before changing Turborepo configuration or commands. Heed deprecation notices. These bundled docs match the installed package version and are available without network access.
 
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": false` in the root `turbo.json` or `turbo.jsonc` to opt out; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
+
 <!-- END:turborepo-agent-rules -->
